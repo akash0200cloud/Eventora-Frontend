@@ -1,5 +1,4 @@
 
-
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
@@ -12,6 +11,9 @@ import {
   FaShieldAlt,
   FaArrowRight,
   FaCheckCircle,
+  FaCalendarAlt,
+  FaStar,
+  FaGlobe,
 } from "react-icons/fa";
 import "./Login.css";
 
@@ -47,7 +49,6 @@ const Login = () => {
         data = await verifyOTP(email.trim(), otp);
       }
 
-      // Animation starts only after authentication succeeds.
       setLoginSuccess(true);
       setSuccess("Authentication successful! Welcome to Eventora.");
 
@@ -56,10 +57,10 @@ const Login = () => {
         data?.user?.role ||
         data?.userInfo?.role;
 
-      // Allow the 3D success animation to finish before navigation.
       window.setTimeout(() => {
         navigate(role === "admin" ? "/admin" : "/dashboard");
       }, 1100);
+
     } catch (err) {
       if (err?.needsVerification) {
         setShowOTP(true);
@@ -97,182 +98,243 @@ const Login = () => {
   };
 
   return (
-    <main className={`login-scene ${loginSuccess ? "login-complete" : ""}`}>
-      <div className="login-grid" />
-      <div className="light-orb orb-one" />
-      <div className="light-orb orb-two" />
-      <div className="light-orb orb-three" />
+    <main className="eventora-login">
 
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
+      {/* Background */}
+      <div className="login-bg-glow glow-one"></div>
+      <div className="login-bg-glow glow-two"></div>
+      <div className="login-noise"></div>
 
-      <section className="login-layout">
-        <div className="login-intro">
-          <div className="brand-symbol">
-            <FaTicketAlt />
-          </div>
+      <div className="login-container">
 
-          <p className="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</p>
+        {/* LEFT BRANDING SECTION */}
+        <section className="login-visual">
 
-          <h1>
-            Events that
-            <br />
-            <span>move you.</span>
-          </h1>
-
-          <p className="intro-description">
-            Discover amazing experiences, book your tickets,
-            and make every moment unforgettable.
-          </p>
-
-          <div className="trust-line">
-            <span className="trust-icon">
-              <FaShieldAlt />
+          <Link to="/" className="eventora-logo">
+            <span className="logo-icon">
+              <FaTicketAlt />
             </span>
-            Secure access to your Eventora account
-          </div>
+            <span>eventora<span className="logo-dot">.</span></span>
+          </Link>
 
-          <div className="floating-ticket">
-            <FaTicketAlt />
-            <span>YOUR NEXT BIG MOMENT</span>
-            <strong>Starts with Eventora.</strong>
-          </div>
-        </div>
+          <div className="visual-content">
 
-        <div className="login-card-wrap">
-          <div className="card-light-ring" />
-
-          <div className={`login-card ${loginSuccess ? "card-success" : ""}`}>
-            <div className="card-top-line" />
-
-            <div className="card-brand">
-              <span className="mini-logo">
-                <FaTicketAlt />
-              </span>
-              <span>EVENTORA</span>
-              <span className="live-dot" />
+            <div className="visual-badge">
+              <span className="badge-pulse"></span>
+              YOUR WORLD OF EXPERIENCES
             </div>
 
-            <div className="login-heading">
-              <p className="eyebrow">
-                {showOTP ? "SECURE VERIFICATION" : "WELCOME BACK"}
-              </p>
+            <h1>
+              Make every
+              <br />
+              moment
+              <br />
+              <span>unforgettable.</span>
+            </h1>
 
+            <p className="visual-description">
+              Discover extraordinary events, book your favorite
+              experiences, and create memories that last forever.
+            </p>
+
+            <div className="visual-features">
+              <div>
+                <span className="feature-icon"><FaCalendarAlt /></span>
+                <div>
+                  <strong>Discover Events</strong>
+                  <small>Explore amazing experiences</small>
+                </div>
+              </div>
+
+              <div>
+                <span className="feature-icon"><FaTicketAlt /></span>
+                <div>
+                  <strong>Easy Booking</strong>
+                  <small>Secure tickets in seconds</small>
+                </div>
+              </div>
+
+              <div>
+                <span className="feature-icon"><FaShieldAlt /></span>
+                <div>
+                  <strong>Secure Payments</strong>
+                  <small>Your security comes first</small>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Floating event card */}
+          <div className="floating-event-card">
+            <div className="event-card-top">
+              <span className="event-live"><span></span> LIVE EXPERIENCE</span>
+              <FaStar className="event-star" />
+            </div>
+
+            <div className="event-card-icon">
+              <FaTicketAlt />
+            </div>
+
+            <div>
+              <small>YOUR NEXT ADVENTURE</small>
+              <h3>Starts with Eventora.</h3>
+            </div>
+
+            <div className="event-card-bottom">
+              <span><FaGlobe /> Made for experiences</span>
+              <span>✦</span>
+            </div>
+          </div>
+
+          <div className="visual-footer">
+            <span>© {new Date().getFullYear()} Eventora</span>
+            <span>Every event, a memory.</span>
+          </div>
+
+        </section>
+
+        {/* RIGHT LOGIN SECTION */}
+        <section className="login-form-section">
+
+          <div className="login-mobile-logo">
+            <FaTicketAlt />
+            <span>eventora.</span>
+          </div>
+
+          <div className={`professional-card ${loginSuccess ? "success-card" : ""}`}>
+
+            <div className="form-top-label">
+              <span className="form-label-line"></span>
+              <span>{showOTP ? "ACCOUNT VERIFICATION" : "MEMBER ACCESS"}</span>
+            </div>
+
+            <div className="form-heading">
               <h2>
                 {loginSuccess
-                  ? "You're in!"
+                  ? "You're all set!"
                   : showOTP
-                  ? "Verify your identity"
-                  : "Sign in"}
+                  ? "Verify your account"
+                  : "Welcome back."}
               </h2>
 
               <p>
                 {loginSuccess
-                  ? "Preparing your Eventora experience..."
+                  ? "Taking you to your Eventora dashboard..."
                   : showOTP
-                  ? `Enter the OTP sent to ${email}`
-                  : "Your next unforgettable experience awaits."}
+                  ? `Enter the verification code sent to ${email}`
+                  : "Sign in to continue your journey with us."}
               </p>
             </div>
 
+            {/* Alerts */}
             {error && (
-              <div className="login-alert alert-error" role="alert">
+              <div className="professional-alert error-message" role="alert">
+                <span>!</span>
                 {error}
               </div>
             )}
 
             {success && (
-              <div className="login-alert alert-success" role="status">
-                {loginSuccess && <FaCheckCircle />}
+              <div className="professional-alert success-message" role="status">
+                <FaCheckCircle />
                 {success}
               </div>
             )}
 
             {loginSuccess ? (
-              <div className="success-animation" aria-live="polite">
-                <div className="success-circle">
+
+              <div className="professional-success">
+                <div className="success-check">
                   <FaCheckCircle />
                 </div>
-                <div className="success-pulse" />
-                <p>ACCESS GRANTED</p>
+                <h3>Access Granted</h3>
+                <p>Your experience is waiting for you.</p>
               </div>
+
             ) : (
-              <form onSubmit={handleSubmit} className="login-form">
+
+              <form onSubmit={handleSubmit} className="professional-form">
+
                 {!showOTP ? (
                   <>
-                    <label className="field-label" htmlFor="login-email">
-                      Email address
-                    </label>
+                    {/* Email */}
+                    <div className="professional-field">
+                      <label htmlFor="login-email">Email Address</label>
 
-                    <div className="input-shell">
-                      <FaEnvelope className="input-icon" />
-                      <input
-                        id="login-email"
-                        type="email"
-                        autoComplete="email"
-                        placeholder="you@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                      />
+                      <div className="professional-input">
+                        <FaEnvelope />
+                        <input
+                          id="login-email"
+                          type="email"
+                          placeholder="name@example.com"
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                        />
+                      </div>
                     </div>
 
-                    <label className="field-label" htmlFor="login-password">
-                      Password
-                    </label>
+                    {/* Password */}
+                    <div className="professional-field">
+                      <div className="password-label">
+                        <label htmlFor="login-password">Password</label>
+                        <Link to="/forgot-password">Forgot password?</Link>
+                      </div>
 
-                    <div className="input-shell">
-                      <FaLock className="input-icon" />
-                      <input
-                        id="login-password"
-                        type={showPwd ? "text" : "password"}
-                        autoComplete="current-password"
-                        placeholder="Enter your password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                      />
+                      <div className="professional-input">
+                        <FaLock />
 
-                      <button
-                        type="button"
-                        className="password-toggle"
-                        onClick={() => setShowPwd((prev) => !prev)}
-                        aria-label={showPwd ? "Hide password" : "Show password"}
-                      >
-                        {showPwd ? <FaEyeSlash /> : <FaEye />}
-                      </button>
-                    </div>
+                        <input
+                          id="login-password"
+                          type={showPwd ? "text" : "password"}
+                          placeholder="Enter your password"
+                          autoComplete="current-password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          required
+                        />
 
-                    <div className="forgot-row">
-                      <Link to="/forgot-password">Forgot password?</Link>
+                        <button
+                          type="button"
+                          className="eye-toggle"
+                          onClick={() => setShowPwd(!showPwd)}
+                          aria-label={showPwd ? "Hide password" : "Show password"}
+                        >
+                          {showPwd ? <FaEyeSlash /> : <FaEye />}
+                        </button>
+                      </div>
                     </div>
                   </>
                 ) : (
-                  <>
-                    <label className="field-label" htmlFor="login-otp">
-                      <FaShieldAlt /> Verification code
-                    </label>
 
-                    <div className="input-shell otp-shell">
-                      <input
-                        id="login-otp"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                        placeholder="Enter 6-digit OTP"
-                        maxLength={6}
-                        pattern="[0-9]{6}"
-                        value={otp}
-                        onChange={(e) =>
-                          setOtp(e.target.value.replace(/\D/g, ""))
-                        }
-                        required
-                      />
+                  <>
+                    <div className="professional-field">
+                      <label htmlFor="login-otp">Verification Code</label>
+
+                      <div className="professional-input otp-input">
+                        <FaShieldAlt />
+                        <input
+                          id="login-otp"
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          placeholder="Enter 6-digit OTP"
+                          maxLength={6}
+                          pattern="[0-9]{6}"
+                          value={otp}
+                          onChange={(e) =>
+                            setOtp(e.target.value.replace(/\D/g, ""))
+                          }
+                          required
+                        />
+                      </div>
                     </div>
 
                     <button
                       type="button"
-                      className="resend-button"
+                      className="resend-otp"
                       onClick={handleResend}
                       disabled={loading}
                     >
@@ -283,53 +345,55 @@ const Login = () => {
 
                 <button
                   type="submit"
-                  className="login-submit"
+                  className="professional-submit"
                   disabled={loading}
                 >
                   <span>
                     {loading
-                      ? "Authenticating..."
+                      ? "Please wait..."
                       : showOTP
                       ? "Verify & Sign In"
-                      : "Enter Eventora"}
+                      : "Sign In to Eventora"}
                   </span>
 
                   {!loading && <FaArrowRight />}
-                  {loading && <span className="button-spinner" />}
+                  {loading && <span className="professional-spinner"></span>}
                 </button>
+
               </form>
             )}
 
             {!loginSuccess && (
               <>
-                <div className="login-divider">
-                  <span />
-                  <small>YOUR EXPERIENCE, SECURED</small>
-                  <span />
+                <div className="professional-divider">
+                  <span></span>
+                  <small>YOUR EXPERIENCE STARTS HERE</small>
+                  <span></span>
                 </div>
 
-                <p className="register-line">
-                  New to Eventora?{" "}
-                  <Link to="/register">Create account</Link>
-                </p>
+                <div className="signup-prompt">
+                  Don't have an account?
+                  <Link to="/register">Create an account <FaArrowRight /></Link>
+                </div>
               </>
             )}
 
-            <div className="security-note">
+            <div className="professional-security">
               <FaShieldAlt />
-              Protected account access
+              <span>Your information is protected with secure authentication.</span>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <footer className="login-footer">
-        © {new Date().getFullYear()} Eventora · Every event, a memory.
-      </footer>
+          </div>
+
+          <div className="mobile-footer">
+            © {new Date().getFullYear()} Eventora. All rights reserved.
+          </div>
+
+        </section>
+
+      </div>
     </main>
   );
 };
 
 export default Login;
-
-
